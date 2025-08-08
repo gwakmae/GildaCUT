@@ -1,0 +1,87 @@
+# ==============================================================================
+# GildaCut 프로젝트 설정 파일 (pyproject.toml) - 수정된 버전
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 빌드 시스템 설정
+# ------------------------------------------------------------------------------
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+
+# ------------------------------------------------------------------------------
+# 프로젝트 메타데이터 (PEP 621)
+# ------------------------------------------------------------------------------
+[project]
+name = "GildaCut"
+version = "0.1.0"
+description = "A Refactoring Intelligence Dashboard to find and analyze long, complex code within the project's full context."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT License" }
+authors = [
+  { name = "Sungjae Kwak", email = "piagwak@gmail.com" }, # 사용자 정보로 수정하세요
+]
+keywords = ["refactoring", "code-analysis", "static-analysis", "pyqt", "visualization", "code-quality"]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Build Tools",
+    "Environment :: X11 Applications :: Qt",
+]
+
+# --- 프로젝트 의존성 ---
+dependencies = [
+    "pyqt6",
+    "pandas",
+    "radon",
+    "pydeps",
+    "matplotlib",
+    "networkx>=3.2.1",
+]
+
+# --- 선택적 의존성 (개발용) ---
+[project.optional-dependencies]
+dev = [
+    "ruff",
+    "pytest",
+    "pytest-qt",
+]
+
+# --- 프로젝트 관련 URL ---
+[project.urls]
+Homepage = "https://github.com/gwakmae/GildaCut" # 사용자 정보로 수정하세요
+Repository = "https://github.com/gwakmae/GildaCut"
+
+
+# ------------------------------------------------------------------------------
+# 실행 가능한 스크립트 등록 (Python Entry Point 전용)
+# 'uv run <이름>'으로 실행할 수 있는 단축키를 정의합니다.
+# ------------------------------------------------------------------------------
+[project.scripts]
+# 애플리케이션 실행 명령어만 여기에 남깁니다.
+start = "gilda_cut.main:main"
+
+
+# ------------------------------------------------------------------------------
+# 도구별 설정: Ruff (린터/포맷터)
+# ------------------------------------------------------------------------------
+[tool.ruff]
+line-length = 88
+select = ["E", "F", "I"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["gilda_cut"]
